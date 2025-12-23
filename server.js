@@ -6,11 +6,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Proxy endpoint for movement
+// MOVE
 app.post("/move", async (req, res) => {
   const { ip, l, r } = req.body;
   try {
-    const url = `http://${ip}:8080/api/move?l=${l}&r=${r}`;
+    const url = `http://${ip}:8080/move?l=${l}&r=${r}`;
     await fetch(url);
     res.json({ ok: true });
   } catch (e) {
@@ -18,11 +18,11 @@ app.post("/move", async (req, res) => {
   }
 });
 
-// Proxy endpoint for speech
+// SAY
 app.post("/say", async (req, res) => {
   const { ip, text } = req.body;
   try {
-    const url = `http://${ip}:8080/api/say?text=${encodeURIComponent(text)}`;
+    const url = `http://${ip}:8080/say?text=${encodeURIComponent(text)}`;
     await fetch(url);
     res.json({ ok: true });
   } catch (e) {
@@ -30,11 +30,11 @@ app.post("/say", async (req, res) => {
   }
 });
 
-// Proxy endpoint for animations
+// ANIM
 app.post("/anim", async (req, res) => {
   const { ip, name } = req.body;
   try {
-    const url = `http://${ip}:8080/api/anim?name=${encodeURIComponent(name)}`;
+    const url = `http://${ip}:8080/anim?name=${encodeURIComponent(name)}`;
     await fetch(url);
     res.json({ ok: true });
   } catch (e) {
@@ -42,7 +42,7 @@ app.post("/anim", async (req, res) => {
   }
 });
 
-// Proxy endpoint for camera
+// CAMERA
 app.get("/camera", async (req, res) => {
   const { ip } = req.query;
   try {
